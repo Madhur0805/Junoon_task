@@ -17,7 +17,10 @@ export default async function Header() {
           href="/"
           className="relative block w-32 transition-transform duration-300 hover:scale-105"
         >
-          <RenderImage image={fullWhite.image} sizes="150px" priority />
+          {/* Only show image if data exists */}
+{fullWhite?.image && (
+    <RenderImage image={fullWhite.image} sizes="150px" priority />
+)}
         </Link>
 
         <nav>
@@ -45,7 +48,10 @@ export default async function Header() {
       <header className="fixed top-0 left-0 z-50 block w-full border-b border-white/5 bg-darkest/90 backdrop-blur-xl lg:hidden">
         <div className="flex items-center justify-between px-6 py-4">
           <Link href="/" className="w-28">
-            <RenderImage image={fullWhite.image} sizes="120px" priority />
+            {/* Safety check for mobile logo */}
+{fullWhite?.image && (
+   <RenderImage image={fullWhite.image} sizes="120px" priority />
+)}
           </Link>
           <MenuButton white={true} />
         </div>

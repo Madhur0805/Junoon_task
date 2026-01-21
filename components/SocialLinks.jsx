@@ -20,7 +20,7 @@ export default async function SocialLinks({
 
   return (
     <ul className={twMerge("grid grid-flow-col gap-5", containerStyle)}>
-      {socialLinks.map((social) => (
+      {socialLinks?.map((social) => (
         <li key={social._id} className="opacity-80">
           <Link
             href={social.link}
